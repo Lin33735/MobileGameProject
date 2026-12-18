@@ -681,8 +681,8 @@
     "m_ObjectId": "080ed617f73e402faac17c35675dd5b9",
     "m_Title": "Threshold",
     "m_Position": {
-        "x": -902.0000610351563,
-        "y": 41.0
+        "x": -902.0,
+        "y": 41.00001907348633
     }
 }
 
@@ -1331,8 +1331,8 @@
     "m_ObjectId": "54c38746a7664369ad8a6e61f032852c",
     "m_Title": "Noise",
     "m_Position": {
-        "x": -757.0000610351563,
-        "y": 421.0
+        "x": -757.0,
+        "y": 420.9999694824219
     }
 }
 
@@ -1455,8 +1455,8 @@
     "m_ObjectId": "599835f1c4a84fbb94bb8caba7dd15e8",
     "m_Title": "Band",
     "m_Position": {
-        "x": 536.9998168945313,
-        "y": -376.0000915527344
+        "x": 537.0000610351563,
+        "y": -376.0
     }
 }
 
@@ -1563,8 +1563,8 @@
     "m_ObjectId": "65b1abe4a9ad4d33badf8cb29fab405a",
     "m_Title": "Alive",
     "m_Position": {
-        "x": -53.99989318847656,
-        "y": 50.000003814697269
+        "x": -54.00001907348633,
+        "y": 49.99998092651367
     }
 }
 
@@ -1607,7 +1607,7 @@
     "m_PerRendererData": false,
     "m_customAttributes": [],
     "m_Value": {
-        "m_SerializedTexture": "",
+        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"4ecb2bbc04c25af4c8c479397557a9fd\",\"type\":3}}",
         "m_Guid": ""
     },
     "isMainTexture": false,
@@ -3308,8 +3308,8 @@
     "m_ObjectId": "e44bc8e3237241d68e1dd6a67ee1231e",
     "m_Title": "Inner",
     "m_Position": {
-        "x": -199.0,
-        "y": -404.00006103515627
+        "x": -198.99996948242188,
+        "y": -404.0
     }
 }
 

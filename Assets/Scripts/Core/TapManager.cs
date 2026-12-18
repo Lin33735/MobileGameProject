@@ -11,6 +11,7 @@ public class TapManager : MonoBehaviour, IPointerDownHandler
     [SerializeField] private EnemyManager enemy;
     [SerializeField] private RoundManager roundManager;
     [SerializeField] private Shaker canvesShaker;
+    [SerializeField] private Shaker enemyShaker;
     
     [Header("Effects")]
     [SerializeField] private ParticleSystem hitEffect;
@@ -21,18 +22,21 @@ public class TapManager : MonoBehaviour, IPointerDownHandler
     [SerializeField] private RectTransform dmgTextAnchor; //Where the text appears
     [SerializeField] private Vector2 areaSize = new Vector2(150f, 150f);
     [SerializeField] private RectTransform containter; //the Canvas
+
+    public bool pauseTaps;
     
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (enemy.IsDefeated) return;
+        if (pauseTaps) return;
         enemy.TakeDamage(stats.RollDamage());
         Debug.Log(stats.RollDamage());
         roundManager.pauseTimer = false;
         InstantiateDmgText(stats.RollDamage());
         hitEffect.Play();
         canvesShaker.Shake();
+        enemyShaker.Shake();
     }
-    
+
     public TMP_Text InstantiateDmgText(float text)
     {
         Vector3 center = containter.InverseTransformPoint(dmgTextAnchor.position);

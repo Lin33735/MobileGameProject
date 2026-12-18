@@ -1,4 +1,6 @@
 using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -8,15 +10,19 @@ public class GameManager : MonoBehaviour
     [SerializeField] private RoundManager roundManager;
     [SerializeField] private BurnCard burnCard;
     [SerializeField] private TapManager tapManager;
+    [SerializeField] private UpgradeManager upgrades;
 
     [Header("UI")]
     [SerializeField] private BarDisplayUI hpBar;
     [SerializeField] private BarDisplayUI timerBarR;
     [SerializeField] private BarDisplayUI timerBarL;
+    [SerializeField] private TMP_Text roundCounter;
+    [SerializeField] private Image enemyImage;
+    [SerializeField] private TMP_Text atkStat;
+    [SerializeField] private TMP_Text critRStat;
+    [SerializeField] private TMP_Text critDMGStat;
     
-    [SerializeField] private int elitePoints = 3;
-    [SerializeField] private int normalPoints = 1;
-
+    
     private void OnEnable()
     {
         enemy.OnSpawn += HandleEnemySpawn;
@@ -24,8 +30,10 @@ public class GameManager : MonoBehaviour
         enemy.OnDefeated += HandleEnemyDefeated;
         roundManager.OnRoundStart += HandleRoundStart;
         roundManager.OnTimeChange += HandleTimeChange;
+        roundManager.OnRoundFinished += HandleRoundFinished;
+        stats.OnStatsChanged += HandleStatsChange;
     }
-
+    
     private void OnDisable()
     {
         enemy.OnSpawn -= HandleEnemySpawn;
@@ -33,6 +41,8 @@ public class GameManager : MonoBehaviour
         enemy.OnDefeated -= HandleEnemyDefeated;
         roundManager.OnRoundStart -= HandleRoundStart;
         roundManager.OnTimeChange -= HandleTimeChange;
+        roundManager.OnRoundFinished -= HandleRoundFinished;
+        stats.OnStatsChanged -= HandleStatsChange;
     }
 
     private void Start()
@@ -42,18 +52,24 @@ public class GameManager : MonoBehaviour
 
     private void StartNextRound()
     {
-        roundManager.StartRound(waitForFirstHit: roundManager.round >= 0);
+        roundManager.StartRound(true);
         enemy.Spawn(roundManager.round);
     }
     
-    private void HandleEnemyDefeated(bool wasElite)
+    private void HandleEnemyDefeated(bool isFace, bool isJkr)
     {
-        stats.AddStatPoints(wasElite? elitePoints : normalPoints);
-        burnCard.Burn();
+        upgrades.RecordDefeat(new CardData(enemy.Value, isFace, isJkr, enemyImage.sprite, enemyImage.color));
         
-        roundManager.AdvanceRound();
-        if (!roundManager.isFinished) StartNextRound();
+        tapManager.pauseTaps = true;
+        roundManager.AdvanceRound(); 
         roundManager.pauseTimer = true;
+        burnCard.Burn(() =>
+        {
+            int roundsCompleted = roundManager.round - 1;
+            if (upgrades.IsUpgradeDue(roundsCompleted)) upgrades.BeginUpgradePhase(StartNextRound);
+            else StartNextRound();
+            tapManager.pauseTaps = false;
+        });
     }
     
     //UI Updates
@@ -69,5 +85,16 @@ public class GameManager : MonoBehaviour
     {
         timerBarL.SetValue(time);
         timerBarR.SetValue(time);
+    }
+
+    private void HandleRoundFinished(float roundNum)
+    {
+        roundCounter.text = "Round: " + (roundNum);
+    }
+    private void HandleStatsChange()
+    {
+        atkStat.text = "ATK = " + stats.attack;
+        critRStat.text = "Crit Rate = " + stats.critRate;
+        critDMGStat.text = "Crit DMG = " + stats.critMult;
     }
 }

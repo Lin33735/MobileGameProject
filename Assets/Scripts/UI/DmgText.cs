@@ -1,10 +1,10 @@
 using TMPro;
 using UnityEngine;
 
-public class DMGText : MonoBehaviour
+public class DmgText : MonoBehaviour
 {
-    public Color color_i, color_f;
-    public Vector3 pos_i, pos_f;
+    public Color iColor, rColor;
+    public Vector3 iPos, fPos;
     public Vector3 startPos;
     public float fadeDur;
     private float fadeStart;
@@ -22,8 +22,8 @@ public class DMGText : MonoBehaviour
         float progress = (Time.time - fadeStart) / fadeDur;
         if (progress <= 1)
         {
-            transform.localPosition = startPos + Vector3.Lerp(pos_i, pos_f, progress);
-            text.color = Color.Lerp(color_i, color_f, progress);
+            transform.localPosition = startPos + Vector3.Lerp(iPos, fPos, progress);
+            text.color = Color.Lerp(iColor, rColor, progress);
         }
         else Destroy(gameObject);
     }
