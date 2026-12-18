@@ -151,6 +151,7 @@ GameObject:
   - component: {fileID: 6393938784598633100}
   - component: {fileID: 9167084521704169005}
   - component: {fileID: -1026496951919689019}
+  - component: {fileID: 374167661221296804}
   m_Layer: 0
   m_Name: UpgradeCard
   m_TagString: Untagged
@@ -242,6 +243,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeCard
   valueLabel: {fileID: 6147126103460772787}
   portrait: {fileID: 1394979970098822897}
+  tierSprite: {fileID: 0}
+  dragScale: 0.6
+  shrinkDuration: 0.12
+  returnDuration: 0.25
+  destroyDelay: 1.2
 --- !u!114 &-1026496951919689019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -257,3 +263,46 @@ MonoBehaviour:
   duration: 1
   destroyOnFinish: 1
   burnMat: {fileID: -876546973899608171, guid: b5a431d329c7a574890b8c746ec5d0f9, type: 3}
+--- !u!114 &374167661221296804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6410893042315269589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbd799a248889124dad0d8dc733109d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardTierSprite
+  target: {fileID: 0}
+  sprites:
+  - value: 1
+    sprite: {fileID: -855298285791758126, guid: 3e03b6cde2113af439482236ae29f30a, type: 3}
+  - value: 2
+    sprite: {fileID: 6937817954938267909, guid: f1afe532e1b008d4c96eff74bfa42d5c, type: 3}
+  - value: 3
+    sprite: {fileID: -6470460504253458178, guid: e85514e00d610834dad247913c52bf5d, type: 3}
+  - value: 4
+    sprite: {fileID: -4178046375966092550, guid: c90530dad4cf7ed4baff12d2983e7ecf, type: 3}
+  - value: 5
+    sprite: {fileID: 4130640169021434097, guid: 80bff244854934e4bb317f4c39657c89, type: 3}
+  - value: 6
+    sprite: {fileID: 3465286685962602723, guid: 92ada455fec1264459c01a73034cf92b, type: 3}
+  - value: 7
+    sprite: {fileID: 7028616704906629411, guid: aaba4c6822f6ab243ad1f288356da661, type: 3}
+  - value: 8
+    sprite: {fileID: 8288426215254106694, guid: 2ab92a6a132044044bf5e625babd5360, type: 3}
+  - value: 9
+    sprite: {fileID: 4113829005332862926, guid: 8b5ed4be9cb1dec4994b0032ab66bd8f, type: 3}
+  - value: 10
+    sprite: {fileID: -5099292496197868168, guid: 24a676e931c796f4a8dcdb37f969472d, type: 3}
+  - value: 11
+    sprite: {fileID: -2966200626249415253, guid: ac546fea6eac0fc489159755ad875450, type: 3}
+  - value: 12
+    sprite: {fileID: -1540426309290004842, guid: fdb7ad45ca70e2946a287a94bbf04436, type: 3}
+  - value: 13
+    sprite: {fileID: 8389134475083476877, guid: 871bc17e9cdcf5f4891667fd8ccccf95, type: 3}
+  - value: 14
+    sprite: {fileID: 8454931148529108201, guid: a1ec00a55d30eab409b96846d73e915b, type: 3}
+  fallback: {fileID: -5828572979540741922, guid: 4ecb2bbc04c25af4c8c479397557a9fd, type: 3}

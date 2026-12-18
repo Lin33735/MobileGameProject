@@ -7,28 +7,29 @@ public class BurnCard : MonoBehaviour
 {
     private static readonly int DissolveId = Shader.PropertyToID("_Dissolve");
     
+    
     [SerializeField] float duration = 1f;
     [SerializeField] private bool destroyOnFinish = false;
-    [SerializeField] public Material burnMat;
+    
+    public Material burnMat;
 
-    private Image img;
-    private Material mat;
+    [SerializeField] private Image img;
+    [SerializeField] private Material mat;
     private Coroutine routine;
 
     public bool IsPlaying => routine != null;
     
     private void Awake()
     {
-        
-        img = GetComponent<Image>();
         mat = new Material(burnMat);
+        img = GetComponent<Image>();
         mat.SetFloat(DissolveId, 0f);
         img.material = mat;
-        burnMat.SetTexture("_Texture2D", img.sprite.texture);
     }
     
     public void Burn(Action onFinsihed = null)
     {
+        //burnMat.SetTexture("_mainTex", img.sprite.texture);
         if (routine != null) StopCoroutine(routine);
         routine = StartCoroutine(BurnRoutine(onFinsihed));
     }

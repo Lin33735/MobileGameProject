@@ -7,6 +7,10 @@ public class RoundManager : MonoBehaviour
     public event Action<float> OnRoundStart;
     public event Action<float> OnTimeChange;
     public event Action<float> OnRoundFinished;
+
+    [SerializeField] private PanelManager panels;
+    [SerializeField] private PanelUI GameOver;
+    [SerializeField] private PanelUI GameWin;
     
     [SerializeField] private int maxRound = 25;
     [SerializeField] private float timeRemaining;
@@ -24,6 +28,7 @@ public class RoundManager : MonoBehaviour
         if (timeRemaining <= 0)
         {
             timeRemaining = 0f;
+            End();
             OnTimeChange?.Invoke(timeRemaining);
         }
         OnTimeChange?.Invoke(timeRemaining);
@@ -46,6 +51,13 @@ public class RoundManager : MonoBehaviour
 
     private void End()
     {
-        if (round <= maxRound) return;
+        if (round <= maxRound)
+        {
+            panels.Open(GameOver);
+        }
+        if (round >= maxRound)
+        {
+            panels.Open(GameWin);
+        }
     }
 }

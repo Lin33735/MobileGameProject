@@ -681,8 +681,8 @@
     "m_ObjectId": "080ed617f73e402faac17c35675dd5b9",
     "m_Title": "Threshold",
     "m_Position": {
-        "x": -902.0,
-        "y": 41.00001907348633
+        "x": -902.0000610351563,
+        "y": 41.00007247924805
     }
 }
 
@@ -1331,8 +1331,8 @@
     "m_ObjectId": "54c38746a7664369ad8a6e61f032852c",
     "m_Title": "Noise",
     "m_Position": {
-        "x": -757.0,
-        "y": 420.9999694824219
+        "x": -757.0000610351563,
+        "y": 421.0
     }
 }
 
@@ -1455,8 +1455,8 @@
     "m_ObjectId": "599835f1c4a84fbb94bb8caba7dd15e8",
     "m_Title": "Band",
     "m_Position": {
-        "x": 537.0000610351563,
-        "y": -376.0
+        "x": 537.0,
+        "y": -375.9999694824219
     }
 }
 
@@ -1563,8 +1563,8 @@
     "m_ObjectId": "65b1abe4a9ad4d33badf8cb29fab405a",
     "m_Title": "Alive",
     "m_Position": {
-        "x": -54.00001907348633,
-        "y": 49.99998092651367
+        "x": -54.0001220703125,
+        "y": 50.000057220458987
     }
 }
 
@@ -1573,7 +1573,7 @@
     "m_Type": "UnityEditor.ShaderGraph.Texture2DMaterialSlot",
     "m_ObjectId": "6622bf3f458745ccb401f97fe9875732",
     "m_Id": 0,
-    "m_DisplayName": "Texture2D",
+    "m_DisplayName": "MainTex",
     "m_SlotType": 1,
     "m_Hidden": false,
     "m_ShaderOutputName": "Out",
@@ -1591,11 +1591,11 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Texture2D",
+    "m_Name": "MainTex",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Texture2D",
-    "m_DefaultReferenceName": "_Texture2D",
-    "m_OverrideReferenceName": "",
+    "m_RefNameGeneratedByDisplayName": "MainTex",
+    "m_DefaultReferenceName": "_MainTex",
+    "m_OverrideReferenceName": "_mainTex",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
     "m_CustomSlotLabel": "",
@@ -3308,8 +3308,8 @@
     "m_ObjectId": "e44bc8e3237241d68e1dd6a67ee1231e",
     "m_Title": "Inner",
     "m_Position": {
-        "x": -198.99996948242188,
-        "y": -404.0
+        "x": -199.0,
+        "y": -403.9999694824219
     }
 }
 

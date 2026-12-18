@@ -8,7 +8,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 5a8dcc722930bef4ea526e92fd1b1887
   - enabled: 0
@@ -18,7 +18,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Endless.unity
     guid: 1813564fc32b5fe4ea1f9d1fa8ad56ed
   - enabled: 1
-    path: Assets/Scenes/New Scene.unity
+    path: Assets/Scenes/MainGame.unity
     guid: 791cda09d028f284a993c82df4b3b0b2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

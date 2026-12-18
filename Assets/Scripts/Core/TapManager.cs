@@ -12,6 +12,7 @@ public class TapManager : MonoBehaviour, IPointerDownHandler
     [SerializeField] private RoundManager roundManager;
     [SerializeField] private Shaker canvesShaker;
     [SerializeField] private Shaker enemyShaker;
+    [SerializeField] private AudioManager audio;
     
     [Header("Effects")]
     [SerializeField] private ParticleSystem hitEffect;
@@ -33,6 +34,7 @@ public class TapManager : MonoBehaviour, IPointerDownHandler
         roundManager.pauseTimer = false;
         InstantiateDmgText(stats.RollDamage());
         hitEffect.Play();
+        audio.PlayAttackSound();
         canvesShaker.Shake();
         enemyShaker.Shake();
     }

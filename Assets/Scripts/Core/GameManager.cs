@@ -21,6 +21,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text atkStat;
     [SerializeField] private TMP_Text critRStat;
     [SerializeField] private TMP_Text critDMGStat;
+    [SerializeField] private TMP_Text gameOverScore;
     
     
     private void OnEnable()
@@ -89,7 +90,8 @@ public class GameManager : MonoBehaviour
 
     private void HandleRoundFinished(float roundNum)
     {
-        roundCounter.text = "Round: " + (roundNum);
+        roundCounter.text = "Round: " + roundNum;
+        gameOverScore.text = "Round: " + roundNum;
     }
     private void HandleStatsChange()
     {

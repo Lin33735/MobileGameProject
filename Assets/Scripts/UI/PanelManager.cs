@@ -35,6 +35,18 @@ public class PanelManager : MonoBehaviour
         }
     }
 
+    public void PauseGame(bool pause)
+    {
+        if (pause)
+        {
+            Time.timeScale = 0;
+        }
+        else
+        {
+            Time.timeScale = 1;
+        }
+    }
+
     // ---- By reference (drag the panel into a button's OnClick) ----
 
     public void Open(PanelUI panel)
